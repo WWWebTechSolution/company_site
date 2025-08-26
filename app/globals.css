@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --font-manrope: "Manrope", sans-serif;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  --font-manrope: "Manrope", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-manrope);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    /* Запрещаем выделение текста глобально */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  body {
+    @apply bg-background;
+    font-family: var(--font-manrope), sans-serif;
+    /* изменяю цвет текста на более яркий голубой */
+    color: #00d4ff;
+  }
+
+  /* стили для заголовков с Manrope SemiBold */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* стили для обычного текста с Manrope Regular */
+  p,
+  span,
+  div {
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 400;
+    color: #00d4ff;
+  }
+
+  /* стили для кнопок с новыми цветами */
+  button {
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 500;
+  }
+
+  /* стили для ссылок навигации */
+  nav a {
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 400;
+    color: #ffffff;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #00f0ff;
+  }
+
+  /* Разрешаем выделение только для input и textarea */
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    font-family: var(--font-manrope), sans-serif;
+    color: #ffffff;
+  }
+}
+
+/* Добавил анимации для плавающих AI изображений */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+  66% {
+    transform: translateY(15px) rotate(-5deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(20px) rotate(-8deg);
+  }
+  66% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.1);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Добавляю анимации для частиц, которые хаотично движутся по кругу */
+@keyframes particle-orbit-0 {
+  0% {
+    transform: rotate(0deg) translateX(40px) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  25% {
+    transform: rotate(90deg) translateX(45px) rotate(-90deg) scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(180deg) translateX(38px) rotate(-180deg) scale(0.8);
+    opacity: 0.5;
+  }
+  75% {
+    transform: rotate(270deg) translateX(42px) rotate(-270deg) scale(1.1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(360deg) translateX(40px) rotate(-360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes particle-orbit-1 {
+  0% {
+    transform: rotate(30deg) translateX(35px) rotate(-30deg) scale(0.9);
+    opacity: 0.8;
+  }
+  33% {
+    transform: rotate(150deg) translateX(43px) rotate(-150deg) scale(1.3);
+    opacity: 0.6;
+  }
+  66% {
+    transform: rotate(270deg) translateX(37px) rotate(-270deg) scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(390deg) translateX(35px) rotate(-390deg) scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+@keyframes particle-orbit-2 {
+  0% {
+    transform: rotate(60deg) translateX(44px) rotate(-60deg) scale(1.1);
+    opacity: 0.6;
+  }
+  40% {
+    transform: rotate(200deg) translateX(36px) rotate(-200deg) scale(0.8);
+    opacity: 0.9;
+  }
+  80% {
+    transform: rotate(320deg) translateX(41px) rotate(-320deg) scale(1.2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotate(420deg) translateX(44px) rotate(-420deg) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes particle-orbit-3 {
+  0% {
+    transform: rotate(90deg) translateX(39px) rotate(-90deg) scale(0.8);
+    opacity: 0.9;
+  }
+  30% {
+    transform: rotate(180deg) translateX(46px) rotate(-180deg) scale(1.4);
+    opacity: 0.5;
+  }
+  70% {
+    transform: rotate(300deg) translateX(34px) rotate(-300deg) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(450deg) translateX(39px) rotate(-450deg) scale(0.8);
+    opacity: 0.9;
+  }
+}
+
+/* Добавляем анимацию для кода */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 10s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Добавляем стили для анимированного кода */
+.code-line {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #00f0ff;
+  animation: typewriter 1s steps(40, end), blink 0.75s step-end infinite;
+}
+
+.code-line.complete {
+  border-right: none;
+  animation: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d15;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00f0ff, #a020f0);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #00f0ff80, #a020f080);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Скрываем кнопку devtools Next.js */
+[data-nextjs-data-runtime-error] {
+  display: none !important;
+}
+
+/* Скрываем кнопку с буквой N (devtools) */
+[data-nextjs-toast-errors] {
+  display: none !important;
+}
+
+/* Скрываем все элементы devtools */
+[data-nextjs-portal] {
+  display: none !important;
+}
+
+/* Дополнительные селекторы для скрытия devtools */
+[data-nextjs-error-overlay] {
+  display: none !important;
+}
+
+[data-nextjs-error-dialog] {
+  display: none !important;
+}
+
+/* Скрываем кнопку с буквой N */
+[data-nextjs-toast-errors] button,
+[data-nextjs-toast-errors] [role="button"] {
+  display: none !important;
+}
+
+/* Скрываем все элементы с атрибутами devtools */
+[data-nextjs-*] {
+  display: none !important;
+}
